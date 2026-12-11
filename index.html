@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Exam Countdown">
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Exam Countdown</title>
+  <!-- KaTeX (MIT) stylesheet from CDN; pinned version + SRI hash. Fonts load relative to it. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG"
+    crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Setup page: times, switch threshold, Markdown messages -->
+  <main id="setup" hidden>
+    <h1>Exam countdown</h1>
+    <form id="setup-form" novalidate>
+      <div class="row">
+        <label>Start
+          <input type="time" id="start" required>
+        </label>
+        <label>End
+          <input type="time" id="end" required>
+        </label>
+        <label>Show seconds at (min left)
+          <input type="number" id="threshold" min="0" max="999" step="1" inputmode="numeric">
+        </label>
+      </div>
+
+      <div class="row colors">
+        <label>Text color
+          <input type="color" id="fg">
+        </label>
+        <label>Background color
+          <input type="color" id="bg">
+        </label>
+        <button type="button" id="reset-colors">Reset colors</button>
+      </div>
+
+      <div class="row">
+        <label>Countdown size (%)
+          <input type="number" id="time-scale" min="25" max="400" step="10" inputmode="numeric">
+        </label>
+        <label>Text size (%)
+          <input type="number" id="text-scale" min="25" max="400" step="10" inputmode="numeric">
+        </label>
+        <label>Message column width (%)
+          <input type="number" id="column-width" min="20" max="100" step="5" inputmode="numeric">
+        </label>
+      </div>
+
+      <label for="messages">Messages (Markdown; math as $…$ or $$…$$)</label>
+      <textarea id="messages" rows="10" spellcheck="true"
+        placeholder="- Calculators allowed&#10;- **Correction:** Problem 3 should read $v_0 = 2\,\mathrm{m/s}$"></textarea>
+
+      <p id="error" role="alert"></p>
+      <button type="submit" id="show">Show countdown</button>
+
+      <h2>Message preview</h2>
+      <div id="preview" class="markdown"></div>
+    </form>
+  </main>
+
+  <!-- Display page: countdown + messages, auto-fit to screen -->
+  <main id="display" hidden>
+    <section id="countdown">
+      <div id="label"></div>
+      <div id="time-box"><span id="time"></span></div>
+      <div id="span"><span id="span-start"></span><span id="span-end"></span><span id="span-now"></span></div>
+    </section>
+    <section id="board"><div id="board-inner" class="markdown"></div></section>
+    <button id="edit" type="button">Edit</button>
+  </main>
+
+  <!-- marked (MIT) and KaTeX (MIT) loaded from CDN so this repo stays entirely CC0.
+       Pinned versions + SRI hashes; app.js degrades gracefully if either fails to load. -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@18.4.1/lib/marked.umd.js"
+    integrity="sha384-SJ+I3dJg+sJEce9OVHQmvC9rdBsK1s2PWpTgyRszuNqNkiAqsN0HivO/4vjD7EE9"
+    crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+/* Exam Countdown — CC0 1.0 */
+
+:root {
+  --bg: #000;
+  --fg: #f2f2f2;
+  --muted: #9a9a9a;
+  --accent: #4da3ff;
+  --error: #ff6b6b;
+  --field: #1a1a1a;
+  --border: #3a3a3a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- Setup page ---------- */
+
+#setup {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem 3rem;
+  font-size: 1.1rem;
+}
+
+#setup h1 { margin: 0 0 1.5rem; font-weight: 600; }
+#setup h2 { margin: 2rem 0 0.5rem; font-size: 1rem; color: var(--muted); font-weight: 500; }
+
+#setup label { display: block; margin-bottom: 0.4rem; color: var(--muted); }
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+input, textarea, button {
+  font: inherit;
+  color: var(--fg);
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+}
+
+input { display: block; width: 100%; margin-top: 0.35rem; min-height: 2.75rem; }
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 12rem;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+input[type="color"] { padding: 0.2rem; height: 2.75rem; cursor: pointer; }
+.row.colors { align-items: end; }
+#reset-colors { cursor: pointer; min-height: 2.75rem; }
+
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+#error { min-height: 1.5em; color: var(--error); margin: 0.75rem 0; }
+
+#show {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+  font-weight: 600;
+  padding: 0.8rem 1.5rem;
+  cursor: pointer;
+}
+
+#preview {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px dashed var(--border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  min-height: 3rem;
+}
+
+/* ---------- Display page ---------- */
+
+#display {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding:
+    /* Generous margins so a slightly misaligned or overscanning projector doesn't clip. */
+    max(6vh, env(safe-area-inset-top))
+    max(6vw, env(safe-area-inset-right))
+    max(6vh, env(safe-area-inset-bottom))
+    max(6vw, env(safe-area-inset-left));
+  overflow: hidden;
+  cursor: default;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+#countdown {
+  /* Label + start/end line (~14vh) plus the capped digits (22vh at 100%). */
+  flex: 0 0 min(85%, calc(14vh * var(--text-scale, 1) + 22vh * var(--time-scale, 1)));
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#display.no-messages #countdown { flex-basis: 100%; }
+#display.no-messages #board { display: none; }
+
+#label, #span {
+  flex: 0 0 auto;
+  font-size: calc(min(3vw, 4vh) * var(--text-scale, 1));
+  opacity: 0.65;
+  line-height: 1.2;
+}
+#span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3em 3em;
+  margin-bottom: 1.5vh;
+  font-size: calc(min(2.4vw, 3.2vh) * var(--text-scale, 1));
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#label:empty { display: none; }
+
+#time-box {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#time {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+#board {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 1vh;
+}
+
+/* Messages sit in a centered column; its width is a setup option. */
+#board-inner {
+  width: var(--column-width, 75%);
+  margin: 0 auto;
+  padding-top: 2vh;
+  border-top: 1px solid var(--border);
+  border-top-color: color-mix(in srgb, var(--fg) 25%, transparent);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+#edit {
+  position: fixed;
+  right: max(1rem, 2vw, env(safe-area-inset-right));
+  bottom: max(1rem, 2vh, env(safe-area-inset-bottom));
+  opacity: 0.25;
+  background: transparent;
+  color: var(--fg);
+  border-color: currentColor;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+#edit:hover, #edit:focus-visible { opacity: 1; }
+
+/* ---------- Rendered Markdown ---------- */
+
+.markdown > :first-child { margin-top: 0; }
+.markdown > :last-child { margin-bottom: 0; }
+.markdown p, .markdown ul, .markdown ol { margin: 0 0 0.5em; }
+.markdown ul, .markdown ol { padding-left: 1.3em; }
+.markdown h1, .markdown h2, .markdown h3 { margin: 0 0 0.4em; line-height: 1.15; }
+.markdown code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: rgba(128, 128, 128, 0.2);
+  padding: 0 0.2em;
+  border-radius: 0.2em;
+}
+.markdown strong { color: inherit; }
+.markdown img { max-width: 100%; }
+.markdown table { border-collapse: collapse; }
+.markdown th, .markdown td { border: 1px solid rgba(128, 128, 128, 0.5); padding: 0.15em 0.5em; }
+.markdown .katex-display { margin: 0.25em 0; }
+.markdown pre.plain { white-space: pre-wrap; font: inherit; margin: 0; }
