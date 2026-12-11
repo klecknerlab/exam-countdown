@@ -27,10 +27,6 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000. An internet connection is still needed for the Markdown and math libraries.
 
-## Deploy (GitHub Pages)
-
-Settings → Pages → Build and deployment → Source: **Deploy from a branch** → Branch: `main`, folder `/ (root)`. The site is published at https://klecknerlab.github.io/exam-countdown/.
-
 ## iPad tips
 
 - **Full screen:** in Safari, use Share → **Add to Home Screen** and launch the page from that icon. This removes the browser toolbar.
