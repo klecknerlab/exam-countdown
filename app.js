@@ -9,7 +9,7 @@ const STORAGE_KEY = 'exam-countdown:v1';
 const DEFAULTS = {
   start: '',          // "HH:MM" (24 h, as returned by <input type="time">)
   end: '',            // "HH:MM"
-  thresholdMin: 5,    // show HH:MM:SS when remaining time <= this many minutes
+  thresholdMin: 5,    // show H:MM:SS when remaining time <= this many minutes
   messages: '',       // Markdown source
   showing: false,     // true while the display view is active (resume after reload)
   day: '',            // "YYYY-MM-DD" local date the times refer to
@@ -102,12 +102,12 @@ function fmtClock(hhmm) {
 function fmtMMSS(sec) {
   return `${pad(Math.floor(sec / 60))}:${pad(sec % 60)}`;          // minutes may exceed 59
 }
-function fmtHHMM(sec) {
+function fmtHMM(sec) {
   const min = Math.ceil(sec / 60);
-  return `${pad(Math.floor(min / 60))}:${pad(min % 60)}`;
+  return `${Math.floor(min / 60)}:${pad(min % 60)}`;            // hours unpadded: 0:51
 }
-function fmtHHMMSS(sec) {
-  return `${pad(Math.floor(sec / 3600))}:${pad(Math.floor(sec / 60) % 60)}:${pad(sec % 60)}`;
+function fmtHMMSS(sec) {
+  return `${Math.floor(sec / 3600)}:${pad(Math.floor(sec / 60) % 60)}:${pad(sec % 60)}`;
 }
 
 // What the display should say at time `now`.
@@ -118,7 +118,7 @@ function status(now) {
   if (now < endMs) {
     const sec = Math.ceil((endMs - now) / 1000);
     const thresholdSec = Math.max(0, Number(state.thresholdMin) || 0) * 60;
-    return { label: 'Exam ends in', time: sec > thresholdSec ? fmtHHMM(sec) : fmtHHMMSS(sec) };
+    return { label: 'Exam ends in', time: sec > thresholdSec ? fmtHMM(sec) : fmtHMMSS(sec) };
   }
   return { label: '', time: 'Exam over.' };
 }

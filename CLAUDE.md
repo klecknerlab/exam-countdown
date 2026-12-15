@@ -25,10 +25,10 @@ Everything committed here is **CC0 1.0**. Do not vendor or copy third-party code
 ## Behavior spec (keep these exact strings)
 
 - Before the start: `Exam starts in` + `MM:SS`. The minute field may exceed 59, e.g. `75:00`.
-- During the exam with remaining time > threshold: `Exam ends in` + `HH:MM`.
-- During the exam with remaining time ≤ threshold: `Exam ends in` + `HH:MM:SS`. The threshold is in minutes and set by the user; the default is 5.
+- During the exam with remaining time > threshold: `Exam ends in` + `H:MM` (hours are not zero-padded, e.g. `0:51`).
+- During the exam with remaining time ≤ threshold: `Exam ends in` + `H:MM:SS`, e.g. `0:04:59`. The threshold is in minutes and set by the user; the default is 5.
 - At or after the end: `Exam over.`
-- All displayed values are rounded **up** (ceil), so the display never shows zero while time remains. `HH:MM` rounds up to the next whole minute.
+- All displayed values are rounded **up** (ceil), so the display never shows zero while time remains. `H:MM` rounds up to the next whole minute.
 - Below the countdown, a muted line shows `Start <time>`, `End <time>` and `Current time <time>` as spaced items (the current time updates on each tick), formatted in the device locale.
 - Messages are shown in a centered column whose width is a setup option (`columnWidth`, percent of the display width, default 75, clamped to 20–100). The display has wide (6vh/6vw) margins so a misaligned projector does not clip anything.
 - Setup has two size settings in percent (default 100, clamped to 25–400): `timeScale` scales the countdown digits; `textScale` scales the label, the start/end line and the messages.
